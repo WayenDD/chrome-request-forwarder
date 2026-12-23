@@ -9,7 +9,7 @@ A lightweight, monochrome Chrome MV3 extension built for everyday local developm
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 **English** | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
@@ -39,18 +39,18 @@ When debugging a single microservice or frontend bundle against a live staging e
   - **Live URL Tester**: Preview which named rule matches and the exact redirected destination.
   - **Import / Export JSON**: Back up and migrate rules via file or clipboard with `Merge` / `Replace` modes.
   - **Always-Accessible 3-Day Recycle Bin**: Recover deleted rules anytime for 3 days, even when empty.
-- **Clean 3-Line Card UI & Theme Switcher**: Crisp monochrome developer tool layout with a vertical flow rail, color-coded left mode bars, direct row actions, and a manual Light / Dark / System theme switcher.
+- **Spacious 560px Feishu-Inspired UI & Theme Switcher**: Pure white headers/footers/modals, Feishu blue accents, airy 3-line cards with a vertical flow rail and color-coded mode bars, direct row actions, unified `*` required form markers, and a manual Light / Dark / System theme switcher.
 - **Automatic Error Isolation & Local Privacy**: Invalid rules (e.g., unsupported RE2 syntax) are isolated inline with Chrome's raw error message. All rules stay strictly in `chrome.storage.local`.
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="Rule Detail Inspector and Live URL Tester">
+  <img src="./docs/images/preview-features.png" width="880" alt="Rule Editor and Detail Inspector">
 </p>
 
 ## Installation
 
 ### Option 1: Download Pre-packaged Release (Recommended)
 
-1. Download `request-forwarder-v2.0.0.zip` from [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) and unzip it.
+1. Download `request-forwarder-v2.1.0.zip` from [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) and unzip it.
 2. Open `chrome://extensions/` in Chrome (or Edge / Brave / any Chromium browser).
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the unzipped folder containing `manifest.json`.
