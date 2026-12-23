@@ -9,7 +9,7 @@
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 [English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [한국어](./README.ko.md)
@@ -39,18 +39,18 @@
   - **URL 试算**：输入或填入 URL，实时预览命中的规则名称与预期转发地址。
   - **导入/导出 JSON**：支持文件与文本双通道备份迁移，提供「合并追加 / 覆盖现有」模式。
   - **常驻 3 天回收站**：无数据时依然保留入口，删除的规则自动保留 3 天，随时一键恢复。
-- **极简三行卡片 UI 与主题切换**：凹陷列表画布、左侧模式色条、纵向流向轨道、四键直出操作，以及浅色 / 深色 / 跟随系统手动三态切换。
+- **飞书风 560px 舒展 UI 与主题切换**：纯白头尾与弹框、飞书蓝主色与高亮、左侧模式色条、纵向流向轨道、四键直出操作、统一「`*` 必填 / 无 `*` 选填」表单规范，以及浅色 / 深色 / 跟随系统手动三态切换。
 - **错误逐条定位 & 纯本地存储**：无效规则（如不支持的 RE2 语法）仅标记该条并展示 Chrome 原始错误；所有数据仅保存在 `chrome.storage.local`，零上报。
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="规则详情查看与 URL 试算">
+  <img src="./docs/images/preview-features.png" width="880" alt="新建规则编辑器与详情查看弹框">
 </p>
 
 ## 安装方法
 
 ### 方式一：下载预打包版本（推荐）
 
-1. 前往 [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) 下载 `request-forwarder-v2.0.0.zip` 并解压。
+1. 前往 [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) 下载 `request-forwarder-v2.1.0.zip` 并解压。
 2. 浏览器地址栏打开 `chrome://extensions/`（Edge / Brave 等 Chromium 内核浏览器同样适用）。
 3. 打开右上角 **开发者模式（Developer mode）**。
 4. 点击 **加载已解压的扩展程序（Load unpacked）**，选择包含 `manifest.json` 的文件夹。
