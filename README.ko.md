@@ -9,7 +9,7 @@
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | **한국어**
@@ -39,18 +39,18 @@
   - **실시간 URL 테스트**: 일치하는 규칙 이름과 실제 포워딩될 주소를 즉시 미리 봅니다.
   - **JSON 가져오기/내보내기**: 파일 및 텍스트 붙여넣기 지원(병합/덮어쓰기 모드).
   - **상시 3일 휴지통**: 비어 있을 때도 버튼을 유지하며 삭제된 규칙을 3일간 복원할 수 있습니다.
-- **깔끔한 3줄 카드 UI & 테마 전환**: 세로 흐름 레일과 모드별 컬러 바를 갖춘 카드 디자인, 라이트/다크/시스템 수동 3상태 테마 전환.
+- **여유로운 560px Lark 스타일 UI & 테마 전환**: 순백색 헤더/모달과 블루 강조색, 세로 흐름 레일 및 모드별 컬러 바가 있는 3줄 카드, 필수 `*` 통일 폼 표시, 라이트/다크/시스템 수동 3상태 테마 전환.
 - **개별 오류 격리 & 100% 로컬 저장**: 잘못된 규칙(예: 지원하지 않는 RE2 문법)만 오류로 격리하며 모든 데이터는 `chrome.storage.local`에만 저장됩니다.
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="규칙 상세 보기 및 URL 테스트">
+  <img src="./docs/images/preview-features.png" width="880" alt="규칙 편집기 및 상세 보기">
 </p>
 
 ## 설치 방법
 
 ### 방법 1: 릴리스 ZIP 다운로드 (권장)
 
-1. [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest)에서 `request-forwarder-v2.0.0.zip`을 다운로드하고 압축을 풉니다.
+1. [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest)에서 `request-forwarder-v2.1.0.zip`을 다운로드하고 압축을 풉니다.
 2. Chrome(또는 Edge / Brave 등 Chromium 기반 브라우저)에서 `chrome://extensions/`로 이동합니다.
 3. 오른쪽 상단의 **개발자 모드**를 켭니다.
 4. **압축해제된 확장 프로그램을 로드합니다**를 클릭하고 `manifest.json`이 있는 폴더를 선택합니다.
