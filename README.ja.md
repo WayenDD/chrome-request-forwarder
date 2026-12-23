@@ -9,7 +9,7 @@
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | **日本語** | [한국어](./README.ko.md)
@@ -39,18 +39,18 @@
   - **URL テスト**：一致するルール名と転送先 URL をその場でシミュレーション。
   - **JSON インポート／エクスポート**：ファイルまたは貼り付けによるバックアップ移行（マージ／上書き）。
   - **常設 3 日間ゴミ箱**：空の状態でもアクセス可能で、削除したルールを 3 日間復元可能。
-- **3 行カード UI & テーマ切替**：縦フローラインとモード別カラーバーを備えたすっきりしたカード設計。ライト／ダーク／システム連動の手動切替に対応。
+- **560px ワイドの Lark 風 UI & テーマ切替**：白基調のヘッダー・モーダルとブルーアクセント、縦フローラインとモード別カラーバーを備えた 3 行カード、必須 `*` 統一フォーム表示、ライト／ダーク／システム連動の手動切替に対応。
 - **エラー自動切り分け & 完全ローカル**：無効な正規表現などが拒否されても該当ルールのみ表示。データは `chrome.storage.local` のみに保存され外部送信は一切ありません。
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="ルール詳細インスペクターと URL テスト">
+  <img src="./docs/images/preview-features.png" width="880" alt="ルールエディタと詳細インスペクター">
 </p>
 
 ## インストール
 
 ### 方法 1：リリース ZIP をダウンロード（推奨）
 
-1. [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) から `request-forwarder-v2.0.0.zip` をダウンロードし解凍します。
+1. [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) から `request-forwarder-v2.1.0.zip` をダウンロードし解凍します。
 2. Chrome（または Edge / Brave などの Chromium 系ブラウザ）で `chrome://extensions/` を開きます。
 3. 右上の **デベロッパー モード** をオンにします。
 4. **パッケージ化されていない拡張機能を読み込む** をクリックし、`manifest.json` を含むフォルダを選択します。
