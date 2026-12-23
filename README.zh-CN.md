@@ -9,7 +9,7 @@
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v1.6.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v1.6.0)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 [English](./README.md) | **简体中文** | [日本語](./README.ja.md) | [한국어](./README.ko.md)
@@ -26,25 +26,31 @@
 
 ## 功能特性
 
-- **两种转发模式**
+- **三种规则模式**
   - **前缀替换**：只需填「原请求地址」和「转发目标」，自动保留原路径和查询参数。
   - **正则替换**：自定义 `regexFilter` 与 `regexSubstitution`，覆盖任意复杂改写（输入 `$1` 自动转换为 `\1`）。
-- **规则命名**：每条规则支持选填名称（最多 40 字），显示在列表首行、回收站和 URL 试算结果中，完全兼容旧版无名称规则。
-- **即开即用 & 3 天回收站**：打开弹窗直达规则列表，单条启停或总开关一键暂停；删除的规则自动进入回收站保留 3 天，随时一键恢复。
-- **URL 试算抽屉**：在底部工具栏展开试算，粘贴任意 URL 即可查看命中的规则名称与预期转发地址。
-- **错误逐条定位**：若某条规则被 Chrome 拒绝（如不支持的 RE2 正则语法），仅标记该条并展示原始错误，其余规则照常生效。
-- **克制原生界面**：浅色优先的中性黑白工具风，通过 `prefers-color-scheme: dark` 自动适配系统深色模式。
-- **纯本地无上报**：规则仅保存在浏览器 `chrome.storage.local` 中，不联网、不收集任何数据。
+  - **请求头修改**：基于 `modifyHeaders` 为指定 URL 前缀新增、设置或移除请求头。
+- **分组、搜索与拖拽排序**：支持自定义分组下拉选择器、顶部页签筛选、单组/全部一键停用与清空、按名称/分组/地址/请求头实时搜索，以及拖拽调整优先级。
+- **必填命名与一键克隆**：规则名称必填（最多 16 字并自动截断防挤压），支持一键克隆已有规则快速派生。
+- **工具栏角标计数**：通过 MV3 后台 `background.js` 实时在扩展图标上显示当前生效的规则数量。
+- **当前页快速填充**：编辑器支持一键填入当前页域名，URL 试算支持一键填入当前页完整 URL（`activeTab`）。
+- **统一居中弹框体系**：
+  - **规则详情查看器**：点击眼睛图标查看完整多条请求头或长地址，支持结构化概览与格式化 JSON 切换。
+  - **URL 试算**：输入或填入 URL，实时预览命中的规则名称与预期转发地址。
+  - **导入/导出 JSON**：支持文件与文本双通道备份迁移，提供「合并追加 / 覆盖现有」模式。
+  - **常驻 3 天回收站**：无数据时依然保留入口，删除的规则自动保留 3 天，随时一键恢复。
+- **极简三行卡片 UI 与主题切换**：凹陷列表画布、左侧模式色条、纵向流向轨道、四键直出操作，以及浅色 / 深色 / 跟随系统手动三态切换。
+- **错误逐条定位 & 纯本地存储**：无效规则（如不支持的 RE2 语法）仅标记该条并展示 Chrome 原始错误；所有数据仅保存在 `chrome.storage.local`，零上报。
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="规则编辑命名与 URL 试算">
+  <img src="./docs/images/preview-features.png" width="880" alt="规则详情查看与 URL 试算">
 </p>
 
 ## 安装方法
 
 ### 方式一：下载预打包版本（推荐）
 
-1. 前往 [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) 下载 `request-forwarder-v1.6.0.zip` 并解压。
+1. 前往 [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) 下载 `request-forwarder-v2.0.0.zip` 并解压。
 2. 浏览器地址栏打开 `chrome://extensions/`（Edge / Brave 等 Chromium 内核浏览器同样适用）。
 3. 打开右上角 **开发者模式（Developer mode）**。
 4. 点击 **加载已解压的扩展程序（Load unpacked）**，选择包含 `manifest.json` 的文件夹。
@@ -64,7 +70,7 @@ git clone https://github.com/WayenDD/chrome-request-forwarder.git
 点击工具栏图标直接看到规则列表：点右上角 **新建** 添加规则；点编辑图标或**双击任意规则行**即可进入编辑视图。
 
 - **快捷键**：`Enter` 提交保存，`Esc` 返回取消。
-- **模式锁定**：编辑已有规则时锁定原模式（前缀 / 正则），避免残留脏字段。
+- **模式锁定**：编辑已有规则时锁定原模式（前缀 / 正则 / 请求头），避免残留脏字段。
 
 ### 前缀替换
 
@@ -110,8 +116,9 @@ git clone https://github.com/WayenDD/chrome-request-forwarder.git
 | 权限 | 用途 |
 | --- | --- |
 | `declarativeNetRequest` | 调用浏览器原生能力执行请求重定向 |
-| `storage` | 在本地保存规则列表、总开关状态与 3 天回收站 |
-| `<all_urls>` | 支持匹配用户自定义的所有域名与请求路径 |
+| `storage` | 在本地保存规则列表、总开关状态、主题偏好与 3 天回收站 |
+| `activeTab` | 仅在用户点击时读取当前标签页域名或 URL 用于快速填充 |
+| `<all_urls>` | 支持匹配用户自定义的所有域名与请求路径并执行重定向或改头 |
 
 ## 许可证
 
