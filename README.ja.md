@@ -9,7 +9,7 @@
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v1.6.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v1.6.0)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | **日本語** | [한국어](./README.ko.md)
@@ -26,25 +26,31 @@
 
 ## 主な機能
 
-- **2 つの転送モード**
+- **3 つのルールモード**
   - **プレフィックス置換**：転送元プレフィックスと転送先を入力するだけで、パスとクエリパラメータを自動保持。
   - **正規表現置換**：`regexFilter` と `regexSubstitution` に対応（`$1` を入力しても自動で `\1` に変換）。
-- **ルール命名**：各ルールに任意の名前（最大 40 文字）を設定でき、一覧・ゴミ箱・URL テスト結果に表示。旧バージョンの名前なしルールとも完全互換。
-- **即座に切替 & 3 日間ゴミ箱**：個別スイッチとマスタースイッチで一括停止。削除したルールは 3 日間保持され、ワンクリックで復元可能。
-- **URL テスト機能**：下部ドロワーに URL を貼り付けると、一致したルール名と転送先 URL をその場でシミュレーション。
-- **エラー自動切り分け**：無効な正規表現などが Chrome に拒否された場合、該当ルールのみエラー表示し、他のルールは正常に動作。
-- **洗練されたネイティブ UI**：ライトモード標準のモノクローム設計。`prefers-color-scheme: dark` でダークモードに自動対応。
-- **完全ローカル・プライバシー重視**：データは `chrome.storage.local` のみに保存され、外部送信は一切ありません。
+  - **リクエストヘッダー変更**：`modifyHeaders` により指定 URL プレフィックスのヘッダーを追加・上書き・削除。
+- **グループ・検索・ドラッグ優先順位**：コンボボックスによるグループ分類、上部タブ絞り込み、グループ／全体の一括停止・削除、名前・グループ・URL・ヘッダーでのリアルタイム検索、ドラッグ＆ドロップによる優先順位変更。
+- **必須ルール名 & ワンクリック複製**：各ルールに必須の短い名前（最大 16 文字、省略表示でレイアウト崩れ防止）を設定し、ワンクリックで複製可能。
+- **ツールバーバッジ表示**：MV3 バックグラウンド (`background.js`) が有効なルール数を拡張機能アイコンにリアルタイム表示。
+- **現在のタブから簡単入力**：エディタでのオリジン入力と URL テストでの完全 URL 入力をワンクリック実行（`activeTab`）。
+- **統一モーダル UI**：
+  - **ルール詳細インスペクター**：目のアイコンから複数ヘッダーや長い URL を構造化ビューまたは整形 JSON で確認。
+  - **URL テスト**：一致するルール名と転送先 URL をその場でシミュレーション。
+  - **JSON インポート／エクスポート**：ファイルまたは貼り付けによるバックアップ移行（マージ／上書き）。
+  - **常設 3 日間ゴミ箱**：空の状態でもアクセス可能で、削除したルールを 3 日間復元可能。
+- **3 行カード UI & テーマ切替**：縦フローラインとモード別カラーバーを備えたすっきりしたカード設計。ライト／ダーク／システム連動の手動切替に対応。
+- **エラー自動切り分け & 完全ローカル**：無効な正規表現などが拒否されても該当ルールのみ表示。データは `chrome.storage.local` のみに保存され外部送信は一切ありません。
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="ルール編集と URL テスト">
+  <img src="./docs/images/preview-features.png" width="880" alt="ルール詳細インスペクターと URL テスト">
 </p>
 
 ## インストール
 
 ### 方法 1：リリース ZIP をダウンロード（推奨）
 
-1. [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) から `request-forwarder-v1.6.0.zip` をダウンロードし解凍します。
+1. [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) から `request-forwarder-v2.0.0.zip` をダウンロードし解凍します。
 2. Chrome（または Edge / Brave などの Chromium 系ブラウザ）で `chrome://extensions/` を開きます。
 3. 右上の **デベロッパー モード** をオンにします。
 4. **パッケージ化されていない拡張機能を読み込む** をクリックし、`manifest.json` を含むフォルダを選択します。
@@ -64,7 +70,7 @@ git clone https://github.com/WayenDD/chrome-request-forwarder.git
 ツールバーアイコンをクリックするとルール一覧が表示されます。右上のボタンから新規作成、編集アイコンまたは**行のダブルクリック**で編集画面を開けます。
 
 - **ショートカット**：`Enter` で保存、`Esc` でキャンセル／戻る。
-- **モード固定**：既存ルールの編集時はモード（プレフィックス / 正規表現）が固定され、不要なフィールドの残留を防ぎます。
+- **モード固定**：既存ルールの編集時はモード（プレフィックス / 正規表現 / ヘッダー）が固定され、不要なフィールドの残留を防ぎます。
 
 ### プレフィックス置換
 
@@ -107,8 +113,9 @@ git clone https://github.com/WayenDD/chrome-request-forwarder.git
 | 権限 | 用途 |
 | --- | --- |
 | `declarativeNetRequest` | Chrome 標準機能によるリクエスト転送の適用 |
-| `storage` | ルール、全体スイッチ状態、3 日間ゴミ箱のローカル保存 |
-| `<all_urls>` | ユーザーが指定した任意のドメイン・パスを対象にするため |
+| `storage` | ルール、全体スイッチ状態、テーマ設定、3 日間ゴミ箱のローカル保存 |
+| `activeTab` | ユーザー操作時に現在のタブのオリジンまたは URL を自動入力するため |
+| `<all_urls>` | ユーザーが指定した任意のドメイン・パスに対して転送やヘッダー変更を行うため |
 
 ## ライセンス
 
