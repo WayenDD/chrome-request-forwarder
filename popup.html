@@ -120,10 +120,10 @@
         <div class="field-row">
           <div class="field">
             <label class="field-label" for="ruleName">规则名称 <span class="label-req">*</span></label>
-            <input id="ruleName" class="input-sans" type="text" maxlength="16" placeholder="例如：订单服务联调（必填）" autocomplete="off" required>
+            <input id="ruleName" class="input-sans" type="text" maxlength="16" placeholder="例如：订单服务联调" autocomplete="off" required>
           </div>
           <div class="field field-group">
-            <label class="field-label" for="ruleGroup">分组 <span class="label-opt">选填</span></label>
+            <label class="field-label" for="ruleGroup">分组</label>
             <div id="groupCombo" class="group-combo">
               <input id="ruleGroup" class="input-sans" type="text" maxlength="24" placeholder="选择或输入分组" autocomplete="off">
               <button id="groupDropdownBtn" class="combo-toggle" type="button" title="展开已有分组" aria-label="展开分组下拉" aria-expanded="false">
@@ -139,24 +139,24 @@
         <div id="prefixFields" class="fields">
           <div class="field">
             <div class="field-label-row">
-              <label class="field-label" for="fromPrefix">原请求地址</label>
+              <label class="field-label" for="fromPrefix">原请求地址 <span class="label-req">*</span></label>
               <button id="fillPrefixOriginBtn" class="fill-origin-btn" type="button">填入当前页域名</button>
             </div>
             <input id="fromPrefix" type="text" placeholder="https://test.example.com/api" spellcheck="false" autocomplete="off">
           </div>
           <div class="field">
-            <label class="field-label" for="toPrefix">转发目标</label>
+            <label class="field-label" for="toPrefix">转发目标 <span class="label-req">*</span></label>
             <input id="toPrefix" type="text" placeholder="http://localhost:8080/api" spellcheck="false" autocomplete="off">
           </div>
         </div>
 
         <div id="regexFields" class="fields" hidden>
           <div class="field">
-            <label class="field-label" for="regexFilter">匹配正则 <span class="label-opt">regexFilter</span></label>
+            <label class="field-label" for="regexFilter">匹配正则 <span class="label-req">*</span> <span class="label-opt">regexFilter</span></label>
             <input id="regexFilter" type="text" placeholder="^https://test\.example\.com/(.*)$" spellcheck="false" autocomplete="off">
           </div>
           <div class="field">
-            <label class="field-label" for="regexSub">替换目标 <span class="label-opt">捕获组用 \1</span></label>
+            <label class="field-label" for="regexSub">替换目标 <span class="label-req">*</span> <span class="label-opt">捕获组用 \1</span></label>
             <input id="regexSub" type="text" placeholder="http://localhost:8080/\1" spellcheck="false" autocomplete="off">
           </div>
         </div>
@@ -164,14 +164,14 @@
         <div id="headerFields" class="fields" hidden>
           <div class="field">
             <div class="field-label-row">
-              <label class="field-label" for="headerFromPrefix">匹配地址前缀</label>
+              <label class="field-label" for="headerFromPrefix">匹配地址前缀 <span class="label-req">*</span></label>
               <button id="fillHeaderOriginBtn" class="fill-origin-btn" type="button">填入当前页域名</button>
             </div>
             <input id="headerFromPrefix" type="text" placeholder="https://test.example.com/api" spellcheck="false" autocomplete="off">
           </div>
           <div class="field">
             <div class="field-label-row">
-              <span class="field-label">请求头操作</span>
+              <span class="field-label">请求头操作 <span class="label-req">*</span></span>
               <button id="addHeaderRowBtn" class="fill-origin-btn" type="button">+ 添加请求头</button>
             </div>
             <div id="headerRows" class="header-rows"></div>
