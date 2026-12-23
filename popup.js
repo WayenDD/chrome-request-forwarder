@@ -5,6 +5,8 @@
   var KEY_RULES = 'rules';
   var KEY_ENABLED = 'globalEnabled';
   var KEY_HISTORY = 'history';
+  var KEY_THEME = 'theme';
+  var LOCAL_THEME_KEY = 'rf_theme';
 
   var HISTORY_TTL_MS = 3 * 24 * 60 * 60 * 1000;
   var MAX_NAME_LEN = 40;
@@ -26,7 +28,9 @@
     // 为空表示新建，非空表示正在编辑的规则 id
     editingId: '',
     // '' | 'test' | 'history'
-    drawer: ''
+    drawer: '',
+    // 'system' | 'light' | 'dark'
+    theme: 'system'
   };
 
   var previewMode = false;
@@ -152,6 +156,111 @@
     return svg;
   }
 
+  function normalizeTheme(val) {
+    return val === 'light' || val === 'dark' ? val : 'system';
+  }
+
+  function readCachedTheme() {
+    try {
+      return normalizeTheme(window.localStorage.getItem(LOCAL_THEME_KEY));
+    } catch (e) {
+      return 'system';
+    }
+  }
+
+  function writeCachedTheme(val) {
+    try {
+      window.localStorage.setItem(LOCAL_THEME_KEY, normalizeTheme(val));
+    } catch (e) {
+      // ignore storage quota / privacy errors
+    }
+  }
+
+  function systemPrefersDark() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function nextTheme(current) {
+    var dark = systemPrefersDark();
+    if (current === 'system') {
+      return dark ? 'light' : 'dark';
+    }
+    if (current === 'dark') {
+      return dark ? 'system' : 'light';
+    }
+    return dark ? 'dark' : 'system';
+  }
+
+  function createThemeIcon(mode) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.5');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    if (mode === 'light') {
+      var sun = document.createElementNS(ns, 'circle');
+      sun.setAttribute('cx', '8');
+      sun.setAttribute('cy', '8');
+      sun.setAttribute('r', '2.8');
+      svg.appendChild(sun);
+      var rays = document.createElementNS(ns, 'path');
+      rays.setAttribute('d', 'M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M12.4 3.6l-1 1M4.6 11.4l-1 1');
+      svg.appendChild(rays);
+    } else if (mode === 'dark') {
+      var moon = document.createElementNS(ns, 'path');
+      moon.setAttribute('d', 'M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.4 5.4 0 1 0 7.1 7.1z');
+      svg.appendChild(moon);
+    } else {
+      var outer = document.createElementNS(ns, 'circle');
+      outer.setAttribute('cx', '8');
+      outer.setAttribute('cy', '8');
+      outer.setAttribute('r', '5.3');
+      svg.appendChild(outer);
+      var half = document.createElementNS(ns, 'path');
+      half.setAttribute('d', 'M8 2.7a5.3 5.3 0 0 1 0 10.6z');
+      half.setAttribute('fill', 'currentColor');
+      half.setAttribute('stroke', 'none');
+      svg.appendChild(half);
+    }
+    return svg;
+  }
+
+  function applyTheme() {
+    var mode = normalizeTheme(state.theme);
+    state.theme = mode;
+    if (mode === 'light' || mode === 'dark') {
+      document.documentElement.setAttribute('data-theme', mode);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    var btn = $('themeToggleBtn');
+    if (btn) {
+      btn.innerHTML = '';
+      btn.appendChild(createThemeIcon(mode));
+      var labelMap = {
+        system: '跟随系统',
+        light: '浅色',
+        dark: '深色'
+      };
+      btn.title = '主题：' + labelMap[mode] + '（点击切换）';
+      btn.setAttribute('aria-label', btn.title);
+    }
+  }
+
+  function onToggleTheme() {
+    state.theme = nextTheme(state.theme);
+    writeCachedTheme(state.theme);
+    applyTheme();
+    persist();
+  }
+
   /* ---------- 状态持久化 ---------- */
 
   function payload() {
@@ -159,14 +268,18 @@
     data[KEY_RULES] = state.rules;
     data[KEY_ENABLED] = state.globalEnabled;
     data[KEY_HISTORY] = state.history;
+    data[KEY_THEME] = state.theme;
     return data;
   }
 
   function loadState() {
-    return storageGet([KEY_RULES, KEY_ENABLED, KEY_HISTORY]).then(function (data) {
+    return storageGet([KEY_RULES, KEY_ENABLED, KEY_HISTORY, KEY_THEME]).then(function (data) {
       state.rules = Array.isArray(data[KEY_RULES]) ? data[KEY_RULES] : [];
       state.globalEnabled = data[KEY_ENABLED] !== false;
       state.history = Array.isArray(data[KEY_HISTORY]) ? data[KEY_HISTORY] : [];
+      state.theme = normalizeTheme(data[KEY_THEME] || readCachedTheme());
+      writeCachedTheme(state.theme);
+      applyTheme();
       $('globalToggle').checked = state.globalEnabled;
       pruneHistory();
     });
@@ -987,6 +1100,7 @@
       });
     }
 
+    $('themeToggleBtn').addEventListener('click', onToggleTheme);
     $('openAddBtn').addEventListener('click', openAddView);
     $('emptyAddBtn').addEventListener('click', openAddView);
     $('editorBackBtn').addEventListener('click', closeEditorView);
@@ -1081,6 +1195,8 @@
   }
 
   function init() {
+    state.theme = readCachedTheme();
+    applyTheme();
     if (!hasExtensionApi()) {
       enterPreviewMode();
       return;
