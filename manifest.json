@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "请求转发助手 Request Forwarder",
+  "version": "1.6.0",
+  "description": "把线上 / 测试环境请求实时转发到本地或任意目标地址，方便本地联调。支持前缀替换与正则替换两种模式，规则即时生效。",
+  "minimum_chrome_version": "88",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "请求转发助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
