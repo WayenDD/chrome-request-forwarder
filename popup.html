@@ -8,7 +8,7 @@
 <body>
 <div class="app">
 
-  <!-- 顶栏：品牌 + 状态 + 新建 + 总开关 -->
+  <!-- 顶栏：品牌 + 状态 + 主题 + 新建 + 总开关 -->
   <header class="topbar">
     <div class="topbar-left">
       <span class="brand-mark" aria-hidden="true">
@@ -44,32 +44,61 @@
 
     <!-- 规则列表视图 -->
     <section id="listView" class="view-list">
+      <!-- 分组筛选栏 -->
+      <div id="groupBar" class="group-bar" hidden></div>
+
+      <!-- 搜索栏 -->
+      <div id="listFilterRow" class="list-filter" hidden>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.25"/>
+            <path d="M10.2 10.2L13.5 13.5"/>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="搜索名称、分组、地址或请求头..." spellcheck="false" autocomplete="off">
+          <button id="searchClearBtn" class="search-clear" type="button" title="清空搜索" aria-label="清空搜索" hidden>
+            <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 4l8 8M12 4l-8 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 列表统计与双操作按钮（每个页签均提供停用/启用 + 清空） -->
       <div id="listToolbar" class="list-toolbar" hidden>
-        <span class="list-meta">规则 <strong id="ruleCount">0</strong></span>
-        <button id="clearAll" class="link-btn is-danger" type="button">清空全部</button>
+        <span id="listMeta" class="list-meta">全部 · 0/0 生效</span>
+        <div class="toolbar-actions">
+          <button id="groupToggleBtn" class="act-btn is-disable" type="button">全部停用</button>
+          <button id="groupClearBtn" class="act-btn is-danger" type="button">清空全部</button>
+        </div>
       </div>
 
       <div id="ruleList" class="rules"></div>
 
+      <div id="filterEmptyTip" class="empty empty-compact" hidden>
+        <p class="empty-title">无匹配规则</p>
+        <p class="empty-desc">尝试调整关键词或切换分组</p>
+      </div>
+
       <div id="emptyTip" class="empty" hidden>
-        <p class="empty-title">暂无转发规则</p>
-        <p class="empty-desc">将线上或测试请求实时转发到本地服务</p>
+        <p class="empty-title">暂无规则</p>
+        <p class="empty-desc">支持前缀替换、正则替换与请求头修改</p>
         <button id="emptyAddBtn" class="btn btn-primary btn-sm" type="button">新建规则</button>
       </div>
 
       <p id="applyError" class="alert" hidden></p>
     </section>
 
-    <!-- 统一编辑视图（新建 / 编辑复用） -->
+    <!-- 统一编辑视图（新建 / 复制 / 编辑复用） -->
     <section id="editorView" class="view-editor" hidden>
       <div class="editor-head">
-        <button id="editorBackBtn" class="icon-btn" type="button" title="返回（Esc）" aria-label="返回">
-          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.5 3.5L5 8l4.5 4.5"/>
+        <button id="editorBackBtn" class="back-btn" type="button" title="返回列表（Esc）" aria-label="返回列表">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.75 3.5L5.25 8l4.5 4.5"/>
           </svg>
+          <span>返回</span>
         </button>
         <h2 id="editorTitle" class="editor-title">新建规则</h2>
-        <span id="editorModeTag" class="rule-badge" hidden>前缀替换</span>
+        <span id="editorModeTag" class="rule-badge is-mode-pill is-prefix" hidden>前缀替换</span>
       </div>
 
       <div class="editor-body">
@@ -82,16 +111,37 @@
             <input type="radio" name="mode" value="regex">
             <span>正则替换</span>
           </label>
+          <label class="seg">
+            <input type="radio" name="mode" value="headers">
+            <span>请求头</span>
+          </label>
         </div>
 
-        <div class="field">
-          <label class="field-label" for="ruleName">规则名称 <span class="label-opt">选填</span></label>
-          <input id="ruleName" class="input-sans" type="text" maxlength="40" placeholder="例如：订单服务本地联调" autocomplete="off">
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="ruleName">规则名称 <span class="label-req">*</span></label>
+            <input id="ruleName" class="input-sans" type="text" maxlength="16" placeholder="例如：订单服务联调（必填）" autocomplete="off" required>
+          </div>
+          <div class="field field-group">
+            <label class="field-label" for="ruleGroup">分组 <span class="label-opt">选填</span></label>
+            <div id="groupCombo" class="group-combo">
+              <input id="ruleGroup" class="input-sans" type="text" maxlength="24" placeholder="选择或输入分组" autocomplete="off">
+              <button id="groupDropdownBtn" class="combo-toggle" type="button" title="展开已有分组" aria-label="展开分组下拉" aria-expanded="false">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 6.25L8 9.75l3.5-3.5"/>
+                </svg>
+              </button>
+              <div id="groupMenu" class="combo-menu" hidden></div>
+            </div>
+          </div>
         </div>
 
         <div id="prefixFields" class="fields">
           <div class="field">
-            <label class="field-label" for="fromPrefix">原请求地址</label>
+            <div class="field-label-row">
+              <label class="field-label" for="fromPrefix">原请求地址</label>
+              <button id="fillPrefixOriginBtn" class="fill-origin-btn" type="button">填入当前页域名</button>
+            </div>
             <input id="fromPrefix" type="text" placeholder="https://test.example.com/api" spellcheck="false" autocomplete="off">
           </div>
           <div class="field">
@@ -111,6 +161,23 @@
           </div>
         </div>
 
+        <div id="headerFields" class="fields" hidden>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="headerFromPrefix">匹配地址前缀</label>
+              <button id="fillHeaderOriginBtn" class="fill-origin-btn" type="button">填入当前页域名</button>
+            </div>
+            <input id="headerFromPrefix" type="text" placeholder="https://test.example.com/api" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <span class="field-label">请求头操作</span>
+              <button id="addHeaderRowBtn" class="fill-origin-btn" type="button">+ 添加请求头</button>
+            </div>
+            <div id="headerRows" class="header-rows"></div>
+          </div>
+        </div>
+
         <p id="formHint" class="hint">保留原 URL 的路径与查询参数，只替换地址前缀。</p>
         <p id="formError" class="alert" hidden></p>
       </div>
@@ -118,43 +185,6 @@
       <div class="editor-foot">
         <button id="editorCancelBtn" class="btn btn-ghost" type="button">取消</button>
         <button id="editorSubmitBtn" class="btn btn-primary" type="button">添加规则</button>
-      </div>
-    </section>
-
-    <!-- 底部抽屉：URL 试算 -->
-    <section id="testDrawer" class="drawer" hidden>
-      <div class="drawer-head">
-        <span class="drawer-title">URL 试算</span>
-        <button id="closeTestBtn" class="icon-btn icon-btn-sm" type="button" title="收起" aria-label="收起 URL 试算">
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <path d="M4 4l8 8M12 4l-8 8"/>
-          </svg>
-        </button>
-      </div>
-      <div class="drawer-body">
-        <input id="testUrl" class="drawer-input" type="text" placeholder="粘贴一条请求 URL，查看预期转发结果" spellcheck="false" autocomplete="off">
-        <div id="testResult" class="test-result" hidden></div>
-      </div>
-    </section>
-
-    <!-- 底部抽屉：回收站（保留 3 天） -->
-    <section id="historyDrawer" class="drawer" hidden>
-      <div class="drawer-head">
-        <div class="drawer-head-left">
-          <span class="drawer-title">回收站</span>
-          <em class="drawer-note">保留 3 天</em>
-        </div>
-        <div class="drawer-head-right">
-          <button id="clearHistory" class="link-btn is-danger" type="button">清空</button>
-          <button id="closeHistoryBtn" class="icon-btn icon-btn-sm" type="button" title="收起" aria-label="收起回收站">
-            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <path d="M4 4l8 8M12 4l-8 8"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div class="drawer-body is-flush">
-        <div id="historyList" class="rules is-compact"></div>
       </div>
     </section>
 
@@ -168,9 +198,15 @@
           <circle cx="7" cy="7" r="4.25"/>
           <path d="M10.2 10.2L13.5 13.5"/>
         </svg>
-        <span>URL 试算</span>
+        <span>试算</span>
       </button>
-      <button id="toggleHistoryBtn" class="tool-btn" type="button" aria-expanded="false" hidden>
+      <button id="toggleTransferBtn" class="tool-btn" type="button" aria-expanded="false">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2.75v7.5M5.5 7.75L8 10.25l2.5-2.5M3 12.75h10"/>
+        </svg>
+        <span>导入/导出</span>
+      </button>
+      <button id="toggleHistoryBtn" class="tool-btn" type="button" aria-expanded="false">
         <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2.75 4.5h10.5"/>
           <path d="M6 4.5V3.25c0-.41.34-.75.75-.75h2.5c.41 0 .75.34.75.75V4.5"/>
@@ -186,9 +222,173 @@
         <path d="M8 7.25v3.5"/>
         <circle cx="8" cy="4.75" r="0.6" fill="currentColor" stroke="none"/>
       </svg>
-      <span>HTTPS 提示</span>
+      <span>HTTPS</span>
     </span>
   </footer>
+
+  <!-- 居中弹框：URL 试算 -->
+  <div id="testModal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+      <div class="modal-head">
+        <h2 id="testModalTitle" class="modal-title">URL 试算</h2>
+        <button id="closeTestBtn" class="icon-btn modal-close-btn" type="button" title="关闭（Esc）" aria-label="关闭 URL 试算">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body test-modal-body">
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="testUrl">输入要检测的请求 URL</label>
+            <button id="fillTestUrlBtn" class="fill-origin-btn" type="button">填入当前页 URL</button>
+          </div>
+          <div class="search-wrap">
+            <input id="testUrl" class="drawer-input has-clear" type="text" placeholder="https://test.example.com/api/user/1?x=2" spellcheck="false" autocomplete="off">
+            <button id="testClearBtn" class="search-clear" type="button" title="清空" aria-label="清空 URL" hidden>
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 4l8 8M12 4l-8 8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="testEmptyHint" class="modal-hint-box">粘贴任意完整 URL，实时查看命中的转发规则与请求头修改。</div>
+        <div id="testResult" class="test-result" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 居中弹框：导入 / 导出配置 -->
+  <div id="transferModal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+      <div class="modal-head">
+        <h2 id="transferModalTitle" class="modal-title">导入 / 导出配置</h2>
+        <button id="closeTransferBtn" class="icon-btn modal-close-btn" type="button" title="关闭（Esc）" aria-label="关闭弹窗">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body transfer-body">
+        <div class="segmented segmented-sm">
+          <button id="transferTabExport" class="seg-tab is-active" type="button">导出配置</button>
+          <button id="transferTabImport" class="seg-tab" type="button">导入配置</button>
+        </div>
+
+        <div id="transferExportPane" class="transfer-pane">
+          <div class="transfer-summary">
+            <span id="exportSummaryText">当前共 0 条规则（含命名、分组与请求头）</span>
+            <span class="rule-badge is-prefix">JSON</span>
+          </div>
+          <div class="transfer-grid">
+            <button id="exportFileBtn" class="btn btn-primary btn-sm transfer-btn" type="button">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v7.5M5.25 7.5L8 10.25 10.75 7.5M3 12.75h10"/>
+              </svg>
+              <span>下载 JSON 文件</span>
+            </button>
+            <button id="copyJsonBtn" class="btn btn-ghost btn-sm transfer-btn" type="button">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.5 5.5h7a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM3 10.5V3a1 1 0 0 1 1-1h6.5"/>
+              </svg>
+              <span>复制 JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="transferImportPane" class="transfer-pane" hidden>
+          <div class="import-mode-bar">
+            <div class="segmented segmented-xs">
+              <label class="seg">
+                <input type="radio" name="importMode" value="merge" checked>
+                <span>合并追加</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="importMode" value="replace">
+                <span>覆盖现有</span>
+              </label>
+            </div>
+            <span id="importModeHint" class="import-mode-hint">保留现有规则，追加导入项</span>
+          </div>
+
+          <button id="importFileBtn" class="file-pick-btn" type="button">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 10.5V3M5.25 5.5L8 2.75 10.75 5.5M3 12.75h10"/>
+            </svg>
+            <span>选择 .json 配置文件</span>
+          </button>
+          <input id="importFileInput" type="file" accept=".json,application/json" hidden>
+
+          <textarea id="importTextarea" class="transfer-textarea" rows="3" placeholder="或直接粘贴导出的 JSON 文本..." spellcheck="false"></textarea>
+          <div class="transfer-foot">
+            <button id="importApplyBtn" class="btn btn-primary btn-sm" type="button">导入粘贴内容</button>
+          </div>
+        </div>
+
+        <p id="transferMsg" class="transfer-msg" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 居中弹框：回收站（保留 3 天） -->
+  <div id="historyModal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <h2 id="historyModalTitle" class="modal-title">回收站</h2>
+        </div>
+        <div class="modal-head-right">
+          <button id="clearHistory" class="act-btn is-danger" type="button">清空回收站</button>
+          <button id="closeHistoryBtn" class="icon-btn modal-close-btn" type="button" title="关闭（Esc）" aria-label="关闭回收站">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M4 4l8 8M12 4l-8 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body is-flush history-modal-body">
+        <div id="historyList" class="rules is-compact"></div>
+        <div id="historyEmptyTip" class="empty empty-compact" hidden>
+          <p class="empty-title">回收站为空</p>
+          <p class="empty-desc">删除的规则会在这里保留 3 天，随时可恢复</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 居中弹框：规则详情（格式化查看） -->
+  <div id="detailModal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <h2 id="detailModalTitle" class="modal-title">规则详情</h2>
+          <span id="detailModeBadge" class="rule-badge is-prefix">前缀</span>
+        </div>
+        <button id="closeDetailBtn" class="icon-btn modal-close-btn" type="button" title="关闭（Esc）" aria-label="关闭详情">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body detail-modal-body">
+        <div class="segmented segmented-sm">
+          <button id="detailTabVisual" class="seg-tab is-active" type="button">结构化概览</button>
+          <button id="detailTabJson" class="seg-tab" type="button">格式化 JSON</button>
+        </div>
+        <div id="detailVisualPane" class="detail-pane"></div>
+        <pre id="detailJsonPane" class="detail-json" hidden></pre>
+        <p id="detailMsg" class="transfer-msg" hidden></p>
+      </div>
+      <div class="modal-foot">
+        <button id="detailCopyBtn" class="btn btn-ghost btn-sm" type="button">复制 JSON</button>
+        <button id="detailEditBtn" class="btn btn-primary btn-sm" type="button">编辑此规则</button>
+      </div>
+    </div>
+  </div>
 
 </div>
 <script src="popup.js"></script>
