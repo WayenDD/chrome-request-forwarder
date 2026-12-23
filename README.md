@@ -9,7 +9,7 @@ A lightweight, monochrome Chrome MV3 extension built for everyday local developm
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-18181b?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-88%2B-18181b?style=flat-square)
-[![Release](https://img.shields.io/badge/Release-v1.6.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v1.6.0)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-16a34a?style=flat-square)](https://github.com/WayenDD/chrome-request-forwarder/releases/tag/v2.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-52525b?style=flat-square)](./LICENSE)
 
 **English** | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
@@ -26,25 +26,31 @@ When debugging a single microservice or frontend bundle against a live staging e
 
 ## Features
 
-- **Prefix & Regex Modes**
+- **Three Rule Modes**
   - **Prefix Replace**: Match a URL prefix and rewrite it while automatically preserving paths and query parameters.
   - **Regex Replace**: Full `regexFilter` + `regexSubstitution` support for complex routes (automatically normalizes `$1` → `\1`).
-- **Rule Naming**: Give each rule an optional human-readable label (up to 40 chars) displayed in the rule list, recycle bin, and URL tester. Fully backward compatible with unnamed legacy rules.
-- **Instant Toggle & 3-Day Recycle Bin**: Enable/disable individual rules or pause everything with the master switch. Deleted rules stay recoverable in the Recycle Bin for 3 days.
-- **Live URL Tester**: Paste any URL into the bottom drawer to preview which named rule matches and the exact redirected destination.
-- **Automatic Error Isolation**: If Chrome rejects an invalid rule (e.g., unsupported RE2 syntax), only that rule is flagged with the exact browser error while all other rules keep running.
-- **Clean Native UI**: Light-first monochrome tool design with automatic `prefers-color-scheme: dark` support.
-- **100% Local & Private**: Rules are stored strictly in `chrome.storage.local`. Nothing ever leaves your browser.
+  - **Modify Headers**: Add, set, or remove request headers (`modifyHeaders`) for matching URL prefixes.
+- **Groups, Search & Drag Priority**: Organize rules into custom groups with a ComboBox picker, filter via top tabs, toggle or clear a single group or all rules at once, search live by name/group/URL/header, and drag rows to adjust priority.
+- **Required Naming & Cloning**: Give every rule a concise required label (up to 16 chars, truncated cleanly to prevent layout shift) and clone any rule in one click.
+- **Live Toolbar Badge**: MV3 background service worker (`background.js`) displays the active valid rule count on the extension icon.
+- **Active Tab Quick Fill**: One-click fill for the current tab's origin in the rule editor and full URL in the URL tester (`activeTab`).
+- **Unified Centered Modals**:
+  - **Rule Detail Inspector**: Click the eye icon to inspect full multi-header rules or long URLs in a structured view or formatted JSON.
+  - **Live URL Tester**: Preview which named rule matches and the exact redirected destination.
+  - **Import / Export JSON**: Back up and migrate rules via file or clipboard with `Merge` / `Replace` modes.
+  - **Always-Accessible 3-Day Recycle Bin**: Recover deleted rules anytime for 3 days, even when empty.
+- **Clean 3-Line Card UI & Theme Switcher**: Crisp monochrome developer tool layout with a vertical flow rail, color-coded left mode bars, direct row actions, and a manual Light / Dark / System theme switcher.
+- **Automatic Error Isolation & Local Privacy**: Invalid rules (e.g., unsupported RE2 syntax) are isolated inline with Chrome's raw error message. All rules stay strictly in `chrome.storage.local`.
 
 <p align="center">
-  <img src="./docs/images/preview-features.png" width="880" alt="Rule Editor and Live URL Tester">
+  <img src="./docs/images/preview-features.png" width="880" alt="Rule Detail Inspector and Live URL Tester">
 </p>
 
 ## Installation
 
 ### Option 1: Download Pre-packaged Release (Recommended)
 
-1. Download `request-forwarder-v1.6.0.zip` from [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) and unzip it.
+1. Download `request-forwarder-v2.0.0.zip` from [GitHub Releases](https://github.com/WayenDD/chrome-request-forwarder/releases/latest) and unzip it.
 2. Open `chrome://extensions/` in Chrome (or Edge / Brave / any Chromium browser).
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the unzipped folder containing `manifest.json`.
@@ -64,7 +70,7 @@ Then follow steps 2–4 above and select the cloned directory.
 Click the toolbar icon to open your rule list. Use **+ 新建 / Add** to open the unified editor, or click the edit icon (or double-click any rule row) to edit in place.
 
 - **Keyboard shortcuts**: Press `Enter` to submit, `Esc` to cancel/go back.
-- **Mode lock on edit**: Existing rules lock their mode (`prefix` / `regex`) to prevent leftover fields.
+- **Mode lock on edit**: Existing rules lock their mode (`prefix` / `regex` / `headers`) to prevent leftover fields.
 
 ### Prefix Replacement
 
@@ -110,8 +116,9 @@ No. All configuration is stored locally in `chrome.storage.local` and uses Chrom
 | Permission | Purpose |
 | --- | --- |
 | `declarativeNetRequest` | Apply URL redirect rules natively inside Chrome |
-| `storage` | Persist rules, global switch state, and 3-day recycle bin locally |
-| `<all_urls>` | Allow redirecting requests matching user-defined URLs across all origins |
+| `storage` | Persist rules, global switch state, theme preference, and 3-day recycle bin locally |
+| `activeTab` | Fill the current tab's origin or full URL on demand when clicked |
+| `<all_urls>` | Allow redirecting requests or modifying headers matching user-defined URLs across all origins |
 
 ## License
 
