@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "请求转发助手 Request Forwarder",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "把线上 / 测试环境请求实时转发到本地或任意目标地址，支持前缀替换、正则替换、请求头修改、分组切换、导入导出、克隆、搜索拖拽排序与 URL 试算。",
   "minimum_chrome_version": "88",
   "permissions": [
